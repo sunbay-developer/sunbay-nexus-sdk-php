@@ -31,4 +31,9 @@ enum PrintReceiptOption: string
      * Print both merchant and customer copies
      */
     case BOTH = 'BOTH';
+
+    /**
+     * Let the terminal decide automatically
+     */
+    case AUTO = 'AUTO';
 }

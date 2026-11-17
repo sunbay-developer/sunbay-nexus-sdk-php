@@ -48,6 +48,7 @@ class VoidRequest
     private ?string $originalTransactionRequestId = null;
     private ?string $transactionRequestId = null;
     private ?string $description = null;
+    /** Terminal serial number. Required only when pushToTerminal = true; omit when pushToTerminal = false. */
     private ?string $terminalSn = null;
     private ?string $attach = null;
     private ?string $notifyUrl = null;

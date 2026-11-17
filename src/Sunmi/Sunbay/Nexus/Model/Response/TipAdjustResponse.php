@@ -14,17 +14,16 @@ use Sunmi\Sunbay\Nexus\Model\Common\BaseResponse;
  */
 class TipAdjustResponse extends BaseResponse
 {
-    private ?string $transactionId = null;
-    private ?string $referenceOrderId = null;
-    private ?string $transactionRequestId = null;
+    private ?string $originalTransactionId = null;
+    private ?string $originalTransactionRequestId = null;
+    private ?int $tipAmount = null;
 
-    public function getTransactionId(): ?string { return $this->transactionId; }
-    public function setTransactionId(?string $transactionId): self { $this->transactionId = $transactionId; return $this; }
+    public function getOriginalTransactionId(): ?string { return $this->originalTransactionId; }
+    public function setOriginalTransactionId(?string $originalTransactionId): self { $this->originalTransactionId = $originalTransactionId; return $this; }
 
-    public function getReferenceOrderId(): ?string { return $this->referenceOrderId; }
-    public function setReferenceOrderId(?string $referenceOrderId): self { $this->referenceOrderId = $referenceOrderId; return $this; }
+    public function getOriginalTransactionRequestId(): ?string { return $this->originalTransactionRequestId; }
+    public function setOriginalTransactionRequestId(?string $originalTransactionRequestId): self { $this->originalTransactionRequestId = $originalTransactionRequestId; return $this; }
 
-    public function getTransactionRequestId(): ?string { return $this->transactionRequestId; }
-    public function setTransactionRequestId(?string $transactionRequestId): self { $this->transactionRequestId = $transactionRequestId; return $this; }
+    public function getTipAmount(): ?int { return $this->tipAmount; }
+    public function setTipAmount(?int $tipAmount): self { $this->tipAmount = $tipAmount; return $this; }
 }
-

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Request;
 
-use Sunmi\Sunbay\Nexus\Enum\CardNetworkType;
 use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Enum\SignatureEntryLocation;
 use Sunmi\Sunbay\Nexus\Model\Common\PaymentMethodInfo;
@@ -35,7 +34,7 @@ class RefundRequest
         ?string $timeExpire = null,
         ?PrintReceiptOption $printReceipt = null,
         ?bool $pushToTerminal = null,
-        ?CardNetworkType $cardNetworkType = null,
+        ?string $cardNetworkType = null,
         ?SignatureEntryLocation $signatureEntryLocation = null,
         ?SignatureConfig $signatureConfig = null,
         ?string $terminalEventNotifyUrl = null
@@ -70,6 +69,7 @@ class RefundRequest
     private ?RefundAmount $amount = null;
     private ?PaymentMethodInfo $paymentMethod = null;
     private ?string $description = null;
+    /** Terminal serial number. Required only when pushToTerminal = true; omit when pushToTerminal = false. */
     private ?string $terminalSn = null;
     private ?string $attach = null;
     private ?string $notifyUrl = null;
@@ -79,7 +79,7 @@ class RefundRequest
     /** Whether to push the transaction to the terminal. Default: true */
     private ?bool $pushToTerminal = null;
     /** Card network type. Only when paymentMethod.category=CARD; omit for auto-detect */
-    private ?CardNetworkType $cardNetworkType = null;
+    private ?string $cardNetworkType = null;
     /**
      * @deprecated Use signatureConfig instead
      * Signature entry location. Only for unreferenced refunds. Optional: ON_SCREEN / ON_RECEIPT / NONE
@@ -136,8 +136,8 @@ class RefundRequest
     public function getPushToTerminal(): ?bool { return $this->pushToTerminal; }
     public function setPushToTerminal(?bool $pushToTerminal): self { $this->pushToTerminal = $pushToTerminal; return $this; }
 
-    public function getCardNetworkType(): ?CardNetworkType { return $this->cardNetworkType; }
-    public function setCardNetworkType(?CardNetworkType $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
+    public function getCardNetworkType(): ?string { return $this->cardNetworkType; }
+    public function setCardNetworkType(?string $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
 
     public function getSignatureEntryLocation(): ?SignatureEntryLocation { return $this->signatureEntryLocation; }
     /** @deprecated Use setSignatureConfig() instead */
@@ -179,7 +179,7 @@ class RefundRequestBuilder
     public function timeExpire(?string $timeExpire): self { $this->refundRequest->setTimeExpire($timeExpire); return $this; }
     public function printReceipt(?PrintReceiptOption $printReceipt): self { $this->refundRequest->setPrintReceipt($printReceipt); return $this; }
     public function pushToTerminal(?bool $pushToTerminal): self { $this->refundRequest->setPushToTerminal($pushToTerminal); return $this; }
-    public function cardNetworkType(?CardNetworkType $cardNetworkType): self { $this->refundRequest->setCardNetworkType($cardNetworkType); return $this; }
+    public function cardNetworkType(?string $cardNetworkType): self { $this->refundRequest->setCardNetworkType($cardNetworkType); return $this; }
     public function signatureEntryLocation(?SignatureEntryLocation $signatureEntryLocation): self { $this->refundRequest->setSignatureEntryLocation($signatureEntryLocation); return $this; }
     public function signatureConfig(?SignatureConfig $signatureConfig): self { $this->refundRequest->setSignatureConfig($signatureConfig); return $this; }
     public function terminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->refundRequest->setTerminalEventNotifyUrl($terminalEventNotifyUrl); return $this; }

@@ -13,47 +13,33 @@ namespace Sunmi\Sunbay\Nexus\Model\Common;
 class CheckoutAddress
 {
     public function __construct(
-        ?string $line1 = null,
-        ?string $line2 = null,
+        ?string $address = null,
         ?string $city = null,
         ?string $state = null,
         ?string $postalCode = null,
         ?string $country = null
     ) {
-        if ($line1 !== null) $this->setLine1($line1);
-        if ($line2 !== null) $this->setLine2($line2);
+        if ($address !== null) $this->setAddress($address);
         if ($city !== null) $this->setCity($city);
         if ($state !== null) $this->setState($state);
         if ($postalCode !== null) $this->setPostalCode($postalCode);
         if ($country !== null) $this->setCountry($country);
     }
 
-    private ?string $line1 = null;
-    private ?string $line2 = null;
+    private ?string $address = null;
     private ?string $city = null;
     private ?string $state = null;
     private ?string $postalCode = null;
     private ?string $country = null;
 
-    public function getLine1(): ?string
+    public function getAddress(): ?string
     {
-        return $this->line1;
+        return $this->address;
     }
 
-    public function setLine1(?string $line1): self
+    public function setAddress(?string $address): self
     {
-        $this->line1 = $line1;
-        return $this;
-    }
-
-    public function getLine2(): ?string
-    {
-        return $this->line2;
-    }
-
-    public function setLine2(?string $line2): self
-    {
-        $this->line2 = $line2;
+        $this->address = $address;
         return $this;
     }
 
@@ -116,15 +102,9 @@ class CheckoutAddressBuilder
         $this->address = new CheckoutAddress();
     }
 
-    public function line1(?string $line1): self
+    public function address(?string $address): self
     {
-        $this->address->setLine1($line1);
-        return $this;
-    }
-
-    public function line2(?string $line2): self
-    {
-        $this->address->setLine2($line2);
+        $this->address->setAddress($address);
         return $this;
     }
 

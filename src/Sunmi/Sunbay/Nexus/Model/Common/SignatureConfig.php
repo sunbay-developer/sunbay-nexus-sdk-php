@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Common;
 
-use Sunmi\Sunbay\Nexus\Enum\SignatureEntryLocation;
+use Sunmi\Sunbay\Nexus\Enum\SignatureConfigEntryLocation;
 
 /**
  * Signature configuration
@@ -19,7 +19,7 @@ class SignatureConfig
 {
     public function __construct(
         ?bool $useHostConfig = null,
-        ?SignatureEntryLocation $entryLocation = null,
+        ?SignatureConfigEntryLocation $entryLocation = null,
         ?int $threshold = null
     ) {
         if ($useHostConfig !== null) $this->setUseHostConfig($useHostConfig);
@@ -38,7 +38,7 @@ class SignatureConfig
      * Signature entry location. Required when useHostConfig is false.
      * Options: ON_SCREEN, ON_RECEIPT, NONE
      */
-    private ?SignatureEntryLocation $entryLocation = null;
+    private ?SignatureConfigEntryLocation $entryLocation = null;
 
     /**
      * Signature threshold amount in minor currency units.
@@ -51,8 +51,8 @@ class SignatureConfig
     public function getUseHostConfig(): ?bool { return $this->useHostConfig; }
     public function setUseHostConfig(?bool $useHostConfig): self { $this->useHostConfig = $useHostConfig; return $this; }
 
-    public function getEntryLocation(): ?SignatureEntryLocation { return $this->entryLocation; }
-    public function setEntryLocation(?SignatureEntryLocation $entryLocation): self { $this->entryLocation = $entryLocation; return $this; }
+    public function getEntryLocation(): ?SignatureConfigEntryLocation { return $this->entryLocation; }
+    public function setEntryLocation(?SignatureConfigEntryLocation $entryLocation): self { $this->entryLocation = $entryLocation; return $this; }
 
     public function getThreshold(): ?int { return $this->threshold; }
     public function setThreshold(?int $threshold): self { $this->threshold = $threshold; return $this; }
@@ -78,7 +78,7 @@ class SignatureConfigBuilder
         return $this;
     }
 
-    public function entryLocation(?SignatureEntryLocation $entryLocation): self
+    public function entryLocation(?SignatureConfigEntryLocation $entryLocation): self
     {
         $this->signatureConfig->setEntryLocation($entryLocation);
         return $this;

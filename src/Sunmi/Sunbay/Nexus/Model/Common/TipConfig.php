@@ -52,6 +52,12 @@ class TipConfig
      */
     private ?TipSuggestions $suggestions = null;
 
+    /**
+     * Whether to allow tip adjustment after the transaction is completed.
+     * When true, the tip amount can be adjusted via the Tip Adjust API after the transaction succeeds.
+     */
+    private ?bool $allowTipAdjustment = null;
+
     public function getUseHostConfig(): ?bool
     {
         return $this->useHostConfig;
@@ -107,6 +113,17 @@ class TipConfig
         return $this;
     }
 
+    public function getAllowTipAdjustment(): ?bool
+    {
+        return $this->allowTipAdjustment;
+    }
+
+    public function setAllowTipAdjustment(?bool $allowTipAdjustment): self
+    {
+        $this->allowTipAdjustment = $allowTipAdjustment;
+        return $this;
+    }
+
     public static function builder(): TipConfigBuilder
     {
         return new TipConfigBuilder();
@@ -149,6 +166,12 @@ class TipConfigBuilder
     public function suggestions(?TipSuggestions $suggestions): self
     {
         $this->tipConfig->setSuggestions($suggestions);
+        return $this;
+    }
+
+    public function allowTipAdjustment(?bool $allowTipAdjustment): self
+    {
+        $this->tipConfig->setAllowTipAdjustment($allowTipAdjustment);
         return $this;
     }
 

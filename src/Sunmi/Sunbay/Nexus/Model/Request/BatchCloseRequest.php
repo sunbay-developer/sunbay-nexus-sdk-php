@@ -21,7 +21,8 @@ class BatchCloseRequest
         ?string $terminalSn = null,
         ?string $channelCode = null,
         ?string $description = null,
-        ?BatchPrintReceiptOption $printReceipt = null
+        ?BatchPrintReceiptOption $printReceipt = null,
+        ?string $attach = null
     ) {
         if ($appId !== null) $this->setAppId($appId);
         if ($merchantId !== null) $this->setMerchantId($merchantId);
@@ -30,6 +31,7 @@ class BatchCloseRequest
         if ($channelCode !== null) $this->setChannelCode($channelCode);
         if ($description !== null) $this->setDescription($description);
         if ($printReceipt !== null) $this->setPrintReceipt($printReceipt);
+        if ($attach !== null) $this->setAttach($attach);
     }
 
     private ?string $appId = null;
@@ -40,6 +42,7 @@ class BatchCloseRequest
     private ?string $description = null;
     /** Batch report print option. TOTAL/DETAIL/BOTH/NONE/AUTO. Default: use platform config */
     private ?BatchPrintReceiptOption $printReceipt = null;
+    private ?string $attach = null;
 
     // Getters and setters
     public function getAppId(): ?string { return $this->appId; }
@@ -63,6 +66,9 @@ class BatchCloseRequest
     public function getPrintReceipt(): ?BatchPrintReceiptOption { return $this->printReceipt; }
     public function setPrintReceipt(?BatchPrintReceiptOption $printReceipt): self { $this->printReceipt = $printReceipt; return $this; }
 
+    public function getAttach(): ?string { return $this->attach; }
+    public function setAttach(?string $attach): self { $this->attach = $attach; return $this; }
+
     public static function builder(): BatchCloseRequestBuilder
     {
         return new BatchCloseRequestBuilder();
@@ -85,6 +91,7 @@ class BatchCloseRequestBuilder
     public function channelCode(?string $channelCode): self { $this->batchCloseRequest->setChannelCode($channelCode); return $this; }
     public function description(?string $description): self { $this->batchCloseRequest->setDescription($description); return $this; }
     public function printReceipt(?BatchPrintReceiptOption $printReceipt): self { $this->batchCloseRequest->setPrintReceipt($printReceipt); return $this; }
+    public function attach(?string $attach): self { $this->batchCloseRequest->setAttach($attach); return $this; }
 
     public function build(): BatchCloseRequest
     {

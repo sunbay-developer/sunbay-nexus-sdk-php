@@ -26,6 +26,8 @@ use Sunmi\Sunbay\Nexus\Model\Request\VoidRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\BatchCloseListRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantQueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantTerminalsQueryRequest;
+use Sunmi\Sunbay\Nexus\Model\Request\ListTransactionsRequest;
+use Sunmi\Sunbay\Nexus\Model\Request\MerchantTerminalsV2QueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Response\AbortResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\AuthResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\BatchCloseResponse;
@@ -45,6 +47,8 @@ use Sunmi\Sunbay\Nexus\Model\Response\VoidResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\BatchCloseListResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantQueryResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantTerminalsQueryResponse;
+use Sunmi\Sunbay\Nexus\Model\Response\ListTransactionsResponse;
+use Sunmi\Sunbay\Nexus\Model\Response\MerchantTerminalsV2QueryResponse;
 
 /**
  * Sunbay Nexus SDK main client
@@ -110,6 +114,25 @@ class NexusClient
     public function query(QueryRequest $request): QueryResponse
     {
         return $this->httpClient->get(ApiConstants::PATH_QUERY, $request, QueryResponse::class);
+    }
+
+    /**
+     * List transactions (GET /v1/transaction/list)
+     *
+     * Returns a paginated list of transactions for the specified merchant.
+     * Two query modes are supported (mutually exclusive):
+     * - By time range: pass startTime and endTime (span cannot exceed 7 days)
+     * - By batch: pass batchNo
+     *
+     * Uses token-based pagination: if the response contains a nextToken, pass it back
+     * in the next request to fetch the following page.
+     *
+     * @param ListTransactionsRequest $request list transactions request
+     * @return ListTransactionsResponse list transactions response containing a page of transaction records
+     */
+    public function listTransactions(ListTransactionsRequest $request): ListTransactionsResponse
+    {
+        return $this->httpClient->get(ApiConstants::PATH_LIST_TRANSACTIONS, $request, ListTransactionsResponse::class);
     }
 
     /**
@@ -208,7 +231,7 @@ class NexusClient
                 null
             );
         }
-        return $this->httpClient->post(ApiConstants::PATH_BATCH_QUERY, $request, BatchQueryResponse::class);
+        return $this->httpClient->get(ApiConstants::PATH_BATCH_QUERY, $request, BatchQueryResponse::class);
     }
 
     /**
@@ -306,10 +329,29 @@ class NexusClient
      *
      * @param MerchantTerminalsQueryRequest $request merchant terminals query request
      * @return MerchantTerminalsQueryResponse merchant terminals query response
+     * @deprecated Use merchantTerminalsQueryV2() instead, which supports configurable page size.
      */
     public function merchantTerminalsQuery(MerchantTerminalsQueryRequest $request): MerchantTerminalsQueryResponse
     {
         return $this->httpClient->get(ApiConstants::PATH_MERCHANT_TERMINALS_QUERY, $request, MerchantTerminalsQueryResponse::class);
+    }
+
+    /**
+     * Query merchant terminals v2 (GET /v2/merchant/terminal/query).
+     *
+     * Page size is controlled via the size parameter (default 100, max 200).
+     * Uses token-based pagination: if the response contains a nextToken, pass it back
+     * in the next request to fetch the following page.
+     *
+     * Note: Unlike v1, the response does NOT echo merchantId back, and the terminal list
+     * field is named records (v1 uses terminals).
+     *
+     * @param MerchantTerminalsV2QueryRequest $request merchant terminals v2 query request
+     * @return MerchantTerminalsV2QueryResponse merchant terminals v2 query response
+     */
+    public function merchantTerminalsQueryV2(MerchantTerminalsV2QueryRequest $request): MerchantTerminalsV2QueryResponse
+    {
+        return $this->httpClient->get(ApiConstants::PATH_MERCHANT_TERMINALS_QUERY_V2, $request, MerchantTerminalsV2QueryResponse::class);
     }
 
     /**

@@ -13,5 +13,4 @@ namespace Sunmi\Sunbay\Nexus\Enum;
 enum OnlineWalletPaymentMethod: string
 {
     case GOOGLE_PAY = 'GOOGLE_PAY';
-    case APPLE_PAY = 'APPLE_PAY';
 }

@@ -7,7 +7,7 @@ namespace Sunmi\Sunbay\Nexus\Model\Request;
 use Sunmi\Sunbay\Nexus\Enum\OnlineWalletPaymentMethod;
 use Sunmi\Sunbay\Nexus\Model\Common\CheckoutAddress;
 use Sunmi\Sunbay\Nexus\Model\Common\CheckoutProductItem;
-use Sunmi\Sunbay\Nexus\Model\Common\SaleAmount;
+use Sunmi\Sunbay\Nexus\Model\Common\CheckoutAmount;
 
 /**
  * POST /v1/checkout/sale — direct online payment (e.g. Google Pay / Apple Pay).
@@ -23,7 +23,7 @@ class CheckoutSaleRequest
         ?string $transactionRequestId = null,
         ?string $referenceOrderId = null,
         ?string $description = null,
-        ?SaleAmount $amount = null,
+        ?CheckoutAmount $amount = null,
         ?array $productList = null,
         ?OnlineWalletPaymentMethod $paymentMethod = null,
         ?string $cardEncryptedData = null,
@@ -56,7 +56,7 @@ class CheckoutSaleRequest
     private ?string $transactionRequestId = null;
     private ?string $referenceOrderId = null;
     private ?string $description = null;
-    private ?SaleAmount $amount = null;
+    private ?CheckoutAmount $amount = null;
     /** @var array<int, CheckoutProductItem>|null */
     private ?array $productList = null;
     private ?OnlineWalletPaymentMethod $paymentMethod = null;
@@ -83,8 +83,8 @@ class CheckoutSaleRequest
     public function getDescription(): ?string { return $this->description; }
     public function setDescription(?string $description): self { $this->description = $description; return $this; }
 
-    public function getAmount(): ?SaleAmount { return $this->amount; }
-    public function setAmount(?SaleAmount $amount): self { $this->amount = $amount; return $this; }
+    public function getAmount(): ?CheckoutAmount { return $this->amount; }
+    public function setAmount(?CheckoutAmount $amount): self { $this->amount = $amount; return $this; }
 
     /** @return array<int, CheckoutProductItem>|null */
     public function getProductList(): ?array { return $this->productList; }
@@ -136,7 +136,7 @@ class CheckoutSaleRequestBuilder
     public function transactionRequestId(?string $transactionRequestId): self { $this->request->setTransactionRequestId($transactionRequestId); return $this; }
     public function referenceOrderId(?string $referenceOrderId): self { $this->request->setReferenceOrderId($referenceOrderId); return $this; }
     public function description(?string $description): self { $this->request->setDescription($description); return $this; }
-    public function amount(?SaleAmount $amount): self { $this->request->setAmount($amount); return $this; }
+    public function amount(?CheckoutAmount $amount): self { $this->request->setAmount($amount); return $this; }
 
     /** @param array<int, CheckoutProductItem>|null $productList */
     public function productList(?array $productList): self { $this->request->setProductList($productList); return $this; }

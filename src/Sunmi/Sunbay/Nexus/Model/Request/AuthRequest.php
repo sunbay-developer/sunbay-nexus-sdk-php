@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Request;
 
-use Sunmi\Sunbay\Nexus\Enum\CardNetworkType;
 use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Enum\SignatureEntryLocation;
 use Sunmi\Sunbay\Nexus\Model\Common\AuthAmount;
@@ -32,7 +31,7 @@ class AuthRequest
         ?string $notifyUrl = null,
         ?string $timeExpire = null,
         ?PrintReceiptOption $printReceipt = null,
-        ?CardNetworkType $cardNetworkType = null,
+        ?string $cardNetworkType = null,
         ?SignatureEntryLocation $signatureEntryLocation = null,
         ?SignatureConfig $signatureConfig = null,
         ?string $terminalEventNotifyUrl = null
@@ -69,7 +68,7 @@ class AuthRequest
     /** Receipt print option. NONE/MERCHANT/CUSTOMER/BOTH. Default: NONE */
     private ?PrintReceiptOption $printReceipt = null;
     /** Card network type. Only when paymentMethod.category=CARD; omit for auto-detect */
-    private ?CardNetworkType $cardNetworkType = null;
+    private ?string $cardNetworkType = null;
     /**
      * @deprecated Use signatureConfig instead
      * Signature entry location. Optional: ON_SCREEN / ON_RECEIPT / NONE
@@ -117,8 +116,8 @@ class AuthRequest
     public function getPrintReceipt(): ?PrintReceiptOption { return $this->printReceipt; }
     public function setPrintReceipt(?PrintReceiptOption $printReceipt): self { $this->printReceipt = $printReceipt; return $this; }
 
-    public function getCardNetworkType(): ?CardNetworkType { return $this->cardNetworkType; }
-    public function setCardNetworkType(?CardNetworkType $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
+    public function getCardNetworkType(): ?string { return $this->cardNetworkType; }
+    public function setCardNetworkType(?string $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
 
     public function getSignatureEntryLocation(): ?SignatureEntryLocation { return $this->signatureEntryLocation; }
     /** @deprecated Use setSignatureConfig() instead */
@@ -157,7 +156,7 @@ class AuthRequestBuilder
     public function notifyUrl(?string $notifyUrl): self { $this->authRequest->setNotifyUrl($notifyUrl); return $this; }
     public function timeExpire(?string $timeExpire): self { $this->authRequest->setTimeExpire($timeExpire); return $this; }
     public function printReceipt(?PrintReceiptOption $printReceipt): self { $this->authRequest->setPrintReceipt($printReceipt); return $this; }
-    public function cardNetworkType(?CardNetworkType $cardNetworkType): self { $this->authRequest->setCardNetworkType($cardNetworkType); return $this; }
+    public function cardNetworkType(?string $cardNetworkType): self { $this->authRequest->setCardNetworkType($cardNetworkType); return $this; }
     public function signatureEntryLocation(?SignatureEntryLocation $signatureEntryLocation): self { $this->authRequest->setSignatureEntryLocation($signatureEntryLocation); return $this; }
     public function signatureConfig(?SignatureConfig $signatureConfig): self { $this->authRequest->setSignatureConfig($signatureConfig); return $this; }
     public function terminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->authRequest->setTerminalEventNotifyUrl($terminalEventNotifyUrl); return $this; }

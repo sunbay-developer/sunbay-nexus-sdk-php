@@ -2,7 +2,7 @@
 
 Official PHP SDK for Sunbay Nexus Payment Platform
 
-**Current Version:** 1.0.5
+**Current Version:** 1.1.1
 
 ## Features
 
@@ -161,10 +161,12 @@ All response objects extend `BaseResponse` and provide the following common meth
 
 **Important:** The SDK automatically throws `SunbayBusinessException` when the API returns a non-zero code. If your code reaches the response handling without catching an exception, the response is guaranteed to be successful (code = "0").
 
-Transaction responses (e.g., `SaleResponse`, `AuthResponse`) also provide:
+Transaction responses follow the production contract, so fields differ per endpoint. For example, `SaleResponse`, `AuthResponse` and `ForcedAuthResponse` provide:
 - `getTransactionId()` - Get transaction ID
 - `getReferenceOrderId()` - Get reference order ID
 - `getTransactionRequestId()` - Get transaction request ID
+
+`VoidResponse`, `PostAuthResponse`, `IncrementalAuthResponse` and `AbortResponse` return `getOriginalTransactionId()` / `getOriginalTransactionRequestId()` instead of a reference order ID, and `TipAdjustResponse` returns the original transaction IDs plus `getTipAmount()`.
 
 ## Exception Handling
 
@@ -234,46 +236,27 @@ The SDK provides type-safe enums for common payment-related values. These enums 
 
 ### Available Enums
 
-- **`PaymentCategory`** - Payment method categories (CARD, CARD_CREDIT, CARD_DEBIT, QR_MPM, QR_CPM)
-- **`TransactionStatus`** - Transaction status codes returned by API (I=INITIAL, P=PROCESSING, S=SUCCESS, F=FAIL, C=CLOSED)
-- **`TransactionType`** - Transaction types (SALE, AUTH, FORCED_AUTH, INCREMENTAL, POST_AUTH, REFUND, VOID)
-- **`CardNetworkType`** - Card network types (CREDIT, DEBIT, EBT, EGC, UNKNOWN)
-- **`EntryMode`** - Card entry modes (MANUAL, SWIPE, FALLBACK_SWIPE, CONTACT, CONTACTLESS)
-- **`AuthenticationMethod`** - Authentication methods (NOT_AUTHENTICATED, PIN, OFFLINE_PIN, BY_PASS, SIGNATURE)
-- **`SignatureEntryLocation`** - Signature entry locations (ON_SCREEN, ON_RECEIPT)
+- **`SignatureEntryLocation`** - Top-level `signatureEntryLocation` (ON_SCREEN, ON_RECEIPT)
+- **`SignatureConfigEntryLocation`** - `signatureConfig.entryLocation` (ON_SCREEN, ON_RECEIPT, NONE)
+- **`PrintReceiptOption`** - `printReceipt` (NONE, MERCHANT, CUSTOMER, BOTH, AUTO)
 
 ### Usage Example
 
 ```php
-use Sunmi\Sunbay\Nexus\Enum\PaymentCategory;
-use Sunmi\Sunbay\Nexus\Enum\TransactionStatus;
+use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Model\Common\PaymentMethodInfo;
-use Sunmi\Sunbay\Nexus\Model\Response\QueryResponse;
 
-// Use enum for type safety when building requests
-$paymentMethod = new PaymentMethodInfo(
-    category: PaymentCategory::CARD->value
-);
+// Use enums only for fields whose value set is defined by the contract
+$printReceipt = PrintReceiptOption::AUTO;
 
-// When reading responses, validate enum values
-$queryResponse = $client->query($request);
-if ($queryResponse->getTransactionStatus() !== null) {
-    $statusCode = $queryResponse->getTransactionStatus();
-    // Validate against enum (API returns code like "I", "P", "S", "F", "C")
-    $validStatuses = array_map(fn($case) => $case->value, TransactionStatus::cases());
-    if (in_array($statusCode, $validStatuses)) {
-        // Status is valid
-    }
-}
-
-// Enums work seamlessly with JSON serialization
-$json = json_encode(['category' => PaymentCategory::QR_MPM->value]);
-// Output: {"category":"QR-MPM"}
+// Fields without a contract value set (paymentMethod.category, transactionStatus,
+// transactionType, entryMode, cardNetworkType, authenticationMethod, ...) are plain
+// nullable strings; the SDK does not validate their values, so unknown values from
+// the API are passed through.
+$paymentMethod = new PaymentMethodInfo(category: 'CARD');
 ```
 
-**Note:** 
-- While enums provide type safety, the SDK maintains backward compatibility with string values. You can continue using strings (e.g., `"CARD"`) or use enums for better type safety.
-- For `TransactionStatus`, the API returns single-character codes (I, P, S, F, C) rather than full names. The enum values match these codes.
+**Note:** Fields that have no fixed value set in the contract (transaction status/type, card network type, entry mode, authentication method, payment method category/subId) use `?string` in request/response models and have no enum classes.
 
 ## Requirements
 

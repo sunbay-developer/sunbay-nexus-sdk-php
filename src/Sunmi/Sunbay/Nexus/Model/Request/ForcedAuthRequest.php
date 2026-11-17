@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Request;
 
-use Sunmi\Sunbay\Nexus\Enum\CardNetworkType;
 use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Model\Common\AuthAmount;
 use Sunmi\Sunbay\Nexus\Model\Common\PaymentMethodInfo;
@@ -30,7 +29,7 @@ class ForcedAuthRequest
         ?string $notifyUrl = null,
         ?string $timeExpire = null,
         ?PrintReceiptOption $printReceipt = null,
-        ?CardNetworkType $cardNetworkType = null,
+        ?string $cardNetworkType = null,
         ?string $terminalEventNotifyUrl = null
     ) {
         if ($appId !== null) $this->setAppId($appId);
@@ -63,7 +62,7 @@ class ForcedAuthRequest
     /** Receipt print option. NONE/MERCHANT/CUSTOMER/BOTH. Default: NONE */
     private ?PrintReceiptOption $printReceipt = null;
     /** Card network type. Only when paymentMethod.category=CARD; omit for auto-detect */
-    private ?CardNetworkType $cardNetworkType = null;
+    private ?string $cardNetworkType = null;
     /** Terminal event async notify URL. Receive real-time terminal status events (card swipe, signature, print, etc.) during a transaction */
     private ?string $terminalEventNotifyUrl = null;
 
@@ -104,8 +103,8 @@ class ForcedAuthRequest
     public function getPrintReceipt(): ?PrintReceiptOption { return $this->printReceipt; }
     public function setPrintReceipt(?PrintReceiptOption $printReceipt): self { $this->printReceipt = $printReceipt; return $this; }
 
-    public function getCardNetworkType(): ?CardNetworkType { return $this->cardNetworkType; }
-    public function setCardNetworkType(?CardNetworkType $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
+    public function getCardNetworkType(): ?string { return $this->cardNetworkType; }
+    public function setCardNetworkType(?string $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
 
     public function getTerminalEventNotifyUrl(): ?string { return $this->terminalEventNotifyUrl; }
     public function setTerminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->terminalEventNotifyUrl = $terminalEventNotifyUrl; return $this; }
@@ -137,7 +136,7 @@ class ForcedAuthRequestBuilder
     public function notifyUrl(?string $notifyUrl): self { $this->forcedAuthRequest->setNotifyUrl($notifyUrl); return $this; }
     public function timeExpire(?string $timeExpire): self { $this->forcedAuthRequest->setTimeExpire($timeExpire); return $this; }
     public function printReceipt(?PrintReceiptOption $printReceipt): self { $this->forcedAuthRequest->setPrintReceipt($printReceipt); return $this; }
-    public function cardNetworkType(?CardNetworkType $cardNetworkType): self { $this->forcedAuthRequest->setCardNetworkType($cardNetworkType); return $this; }
+    public function cardNetworkType(?string $cardNetworkType): self { $this->forcedAuthRequest->setCardNetworkType($cardNetworkType); return $this; }
     public function terminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->forcedAuthRequest->setTerminalEventNotifyUrl($terminalEventNotifyUrl); return $this; }
 
     public function build(): ForcedAuthRequest

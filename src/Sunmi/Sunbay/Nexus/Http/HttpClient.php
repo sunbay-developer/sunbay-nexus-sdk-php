@@ -35,7 +35,6 @@ class HttpClient
     private const HEADER_TIMESTAMP = 'X-Timestamp';
     private const CONTENT_TYPE_JSON = 'application/json';
     private const RETRY_DELAY_BASE_MS = 1000;
-    private const MASKED_LENGTH = 6; // Length of visible characters before masking
 
     private string $apiKey;
     private string $baseUrl;
@@ -454,29 +453,20 @@ class HttpClient
     }
 
     /**
-     * Mask Authorization header value
-     * Example: "Bearer your_api_key_here" -> "Bearer your_***"
+     * Mask Authorization header value so that no part of the API key appears in logs
+     * Example: "Bearer your_api_key_here" -> "Bearer ***"
      *
      * @param string $authorization authorization header value
      * @return string masked authorization value
      */
     private function maskAuthorization(string $authorization): string
     {
-        // Check if it's a Bearer token
+        // Keep only the scheme; never log any character of the token
         if (stripos($authorization, 'Bearer ') === 0) {
-            $prefix = 'Bearer ';
-            $token = substr($authorization, strlen($prefix));
-            if (strlen($token) > self::MASKED_LENGTH) {
-                $visible = substr($token, 0, self::MASKED_LENGTH);
-                return $prefix . $visible . '***';
-            }
-            return $prefix . '***';
+            return 'Bearer ***';
         }
-        
-        // For other authorization types, mask the entire value except first few characters
-        if (strlen($authorization) > self::MASKED_LENGTH) {
-            return substr($authorization, 0, self::MASKED_LENGTH) . '***';
-        }
+
+        // For other authorization types, mask completely
         return '***';
     }
 

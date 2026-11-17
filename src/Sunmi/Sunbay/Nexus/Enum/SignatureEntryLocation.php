@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Sunmi\Sunbay\Nexus\Enum;
 
 /**
- * Signature entry location enum
+ * Top-level signatureEntryLocation enum (ON_SCREEN, ON_RECEIPT).
+ * For signatureConfig.entryLocation use SignatureConfigEntryLocation
  *
  * @author Andy Li
  * @since 2026-07-07
@@ -21,9 +22,4 @@ enum SignatureEntryLocation: string
      * Receipt signature
      */
     case ON_RECEIPT = 'ON_RECEIPT';
-
-    /**
-     * No signature required
-     */
-    case NONE = 'NONE';
 }

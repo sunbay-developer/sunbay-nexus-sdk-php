@@ -6,8 +6,8 @@ namespace Sunmi\Sunbay\Nexus\Model\Common;
 
 /**
  * Post authorization amount information
- * Supports: orderAmount, tipAmount, taxAmount, surchargeAmount
- * Does NOT support: cashbackAmount
+ * Supports: orderAmount, tipAmount, taxAmount
+ * Does NOT support: surchargeAmount, cashbackAmount
  * All amount fields are in cents (e.g., 10000 = $100.00)
  *
  * @author Andy Li
@@ -19,20 +19,17 @@ class PostAuthAmount
         ?int $orderAmount = null,
         ?int $tipAmount = null,
         ?int $taxAmount = null,
-        ?int $surchargeAmount = null,
         ?string $priceCurrency = null
     ) {
         if ($orderAmount !== null) $this->setOrderAmount($orderAmount);
         if ($tipAmount !== null) $this->setTipAmount($tipAmount);
         if ($taxAmount !== null) $this->setTaxAmount($taxAmount);
-        if ($surchargeAmount !== null) $this->setSurchargeAmount($surchargeAmount);
         if ($priceCurrency !== null) $this->setPriceCurrency($priceCurrency);
     }
 
     private ?int $orderAmount = null;
     private ?int $tipAmount = null;
     private ?int $taxAmount = null;
-    private ?int $surchargeAmount = null;
     private ?string $priceCurrency = null;
 
     public function getOrderAmount(): ?int
@@ -65,17 +62,6 @@ class PostAuthAmount
     public function setTaxAmount(?int $taxAmount): self
     {
         $this->taxAmount = $taxAmount;
-        return $this;
-    }
-
-    public function getSurchargeAmount(): ?int
-    {
-        return $this->surchargeAmount;
-    }
-
-    public function setSurchargeAmount(?int $surchargeAmount): self
-    {
-        $this->surchargeAmount = $surchargeAmount;
         return $this;
     }
 
@@ -120,12 +106,6 @@ class PostAuthAmountBuilder
     public function taxAmount(?int $taxAmount): self
     {
         $this->postAuthAmount->setTaxAmount($taxAmount);
-        return $this;
-    }
-
-    public function surchargeAmount(?int $surchargeAmount): self
-    {
-        $this->postAuthAmount->setSurchargeAmount($surchargeAmount);
         return $this;
     }
 

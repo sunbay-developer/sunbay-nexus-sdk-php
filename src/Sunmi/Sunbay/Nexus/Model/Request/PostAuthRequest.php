@@ -6,7 +6,7 @@ namespace Sunmi\Sunbay\Nexus\Model\Request;
 
 use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Model\Common\PostAuthAmount;
-use Sunmi\Sunbay\Nexus\Model\Common\TipConfig;
+use Sunmi\Sunbay\Nexus\Model\Common\PostAuthTipConfig;
 
 /**
  * Post authorization request
@@ -29,7 +29,7 @@ class PostAuthRequest
         ?string $notifyUrl = null,
         ?PrintReceiptOption $printReceipt = null,
         ?bool $pushToTerminal = null,
-        ?TipConfig $tipConfig = null,
+        ?PostAuthTipConfig $tipConfig = null,
         ?string $terminalEventNotifyUrl = null
     ) {
         if ($appId !== null) $this->setAppId($appId);
@@ -55,6 +55,7 @@ class PostAuthRequest
     private ?string $transactionRequestId = null;
     private ?PostAuthAmount $amount = null;
     private ?string $description = null;
+    /** Terminal serial number. Required only when pushToTerminal = true; omit when pushToTerminal = false. */
     private ?string $terminalSn = null;
     private ?string $attach = null;
     private ?string $notifyUrl = null;
@@ -63,7 +64,7 @@ class PostAuthRequest
     /** Whether to push the transaction to the terminal. Default: true */
     private ?bool $pushToTerminal = null;
     /** Tip configuration */
-    private ?TipConfig $tipConfig = null;
+    private ?PostAuthTipConfig $tipConfig = null;
     /** Terminal event async notify URL. Receive real-time terminal status events (card swipe, signature, print, etc.) during a transaction */
     private ?string $terminalEventNotifyUrl = null;
 
@@ -104,8 +105,8 @@ class PostAuthRequest
     public function getPushToTerminal(): ?bool { return $this->pushToTerminal; }
     public function setPushToTerminal(?bool $pushToTerminal): self { $this->pushToTerminal = $pushToTerminal; return $this; }
 
-    public function getTipConfig(): ?TipConfig { return $this->tipConfig; }
-    public function setTipConfig(?TipConfig $tipConfig): self { $this->tipConfig = $tipConfig; return $this; }
+    public function getTipConfig(): ?PostAuthTipConfig { return $this->tipConfig; }
+    public function setTipConfig(?PostAuthTipConfig $tipConfig): self { $this->tipConfig = $tipConfig; return $this; }
 
     public function getTerminalEventNotifyUrl(): ?string { return $this->terminalEventNotifyUrl; }
     public function setTerminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->terminalEventNotifyUrl = $terminalEventNotifyUrl; return $this; }
@@ -137,7 +138,7 @@ class PostAuthRequestBuilder
     public function notifyUrl(?string $notifyUrl): self { $this->postAuthRequest->setNotifyUrl($notifyUrl); return $this; }
     public function printReceipt(?PrintReceiptOption $printReceipt): self { $this->postAuthRequest->setPrintReceipt($printReceipt); return $this; }
     public function pushToTerminal(?bool $pushToTerminal): self { $this->postAuthRequest->setPushToTerminal($pushToTerminal); return $this; }
-    public function tipConfig(?TipConfig $tipConfig): self { $this->postAuthRequest->setTipConfig($tipConfig); return $this; }
+    public function tipConfig(?PostAuthTipConfig $tipConfig): self { $this->postAuthRequest->setTipConfig($tipConfig); return $this; }
     public function terminalEventNotifyUrl(?string $terminalEventNotifyUrl): self { $this->postAuthRequest->setTerminalEventNotifyUrl($terminalEventNotifyUrl); return $this; }
 
     public function build(): PostAuthRequest

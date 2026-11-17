@@ -78,6 +78,7 @@ class ApiConstants
     public const PATH_ABORT = self::SEMI_INTEGRATION_PREFIX . '/transaction/abort';
     public const PATH_TIP_ADJUST = self::SEMI_INTEGRATION_PREFIX . '/transaction/tip-adjust';
     public const PATH_QUERY = self::COMMON_PREFIX . '/transaction/query';
+    public const PATH_LIST_TRANSACTIONS = self::COMMON_PREFIX . '/transaction/list';
 
     /**
      * Settlement API paths
@@ -91,6 +92,7 @@ class ApiConstants
      */
     public const PATH_MERCHANT_QUERY = self::COMMON_PREFIX . '/merchant/query';
     public const PATH_MERCHANT_TERMINALS_QUERY = self::COMMON_PREFIX . '/merchant/terminals/query';
+    public const PATH_MERCHANT_TERMINALS_QUERY_V2 = '/v2/merchant/terminal/query';
 
     /**
      * Online checkout API paths (hosted payment page and direct wallet payment)

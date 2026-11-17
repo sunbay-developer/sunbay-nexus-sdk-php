@@ -15,15 +15,15 @@ enum TransactionBatchStatus: string
     /**
      * No batch settlement needed
      */
-    case NB = 'NB';
+    case N = 'N';
 
     /**
      * Waiting for batch close
      */
-    case UB = 'UB';
+    case U = 'U';
 
     /**
      * Batch closed
      */
-    case BC = 'BC';
+    case C = 'C';
 }

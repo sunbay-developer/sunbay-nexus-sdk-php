@@ -16,7 +16,7 @@ use Sunmi\Sunbay\Nexus\Model\Common\BatchQueryItem;
 class BatchQueryResponse extends BaseResponse
 {
     /**
-     * @var BatchQueryItem[]|null Batch list, statistics grouped by channel code and price currency
+     * @var \Sunmi\Sunbay\Nexus\Model\Common\BatchQueryItem[]|null Batch list, statistics grouped by channel code and price currency
      */
     private ?array $batchList = null;
 

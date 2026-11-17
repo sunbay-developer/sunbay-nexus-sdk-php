@@ -33,6 +33,10 @@ class TipAdjustRequest
 
     private ?string $appId = null;
     private ?string $merchantId = null;
+    /**
+     * @deprecated terminalSn is no longer required for Tip Adjust and should not be passed.
+     * This field is retained for backward compatibility only.
+     */
     private ?string $terminalSn = null;
     private ?string $originalTransactionId = null;
     private ?string $originalTransactionRequestId = null;

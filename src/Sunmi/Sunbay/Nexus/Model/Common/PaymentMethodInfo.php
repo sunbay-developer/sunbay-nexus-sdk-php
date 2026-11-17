@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Common;
 
-use Sunmi\Sunbay\Nexus\Enum\EbtSubId;
 
 /**
  * Payment method information
@@ -17,7 +16,7 @@ class PaymentMethodInfo
     public function __construct(
         ?string $category = null,
         ?string $id = null,
-        ?EbtSubId $subId = null
+        ?string $subId = null
     ) {
         if ($category !== null) $this->setCategory($category);
         if ($id !== null) $this->setId($id);
@@ -37,7 +36,7 @@ class PaymentMethodInfo
     /**
      * Sub-payment type. When category=CARD cannot specify. Only when category=EBT and id=EBT can specify; values: SNAP, VOUCHER, BENEFIT.
      */
-    private ?EbtSubId $subId = null;
+    private ?string $subId = null;
 
     public function getCategory(): ?string
     {
@@ -61,12 +60,12 @@ class PaymentMethodInfo
         return $this;
     }
 
-    public function getSubId(): ?EbtSubId
+    public function getSubId(): ?string
     {
         return $this->subId;
     }
 
-    public function setSubId(?EbtSubId $subId): self
+    public function setSubId(?string $subId): self
     {
         $this->subId = $subId;
         return $this;
@@ -99,7 +98,7 @@ class PaymentMethodInfoBuilder
         return $this;
     }
 
-    public function subId(?EbtSubId $subId): self
+    public function subId(?string $subId): self
     {
         $this->paymentMethodInfo->setSubId($subId);
         return $this;

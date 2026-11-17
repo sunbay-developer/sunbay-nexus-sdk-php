@@ -37,7 +37,7 @@ class TipSuggestions
     /**
      * Suggestion values (e.g., [15, 18, 20] for RATE mode means 15%, 18%, 20%), max 3
      *
-     * @var float[]|null
+     * @var int[]|null
      */
     private ?array $values = null;
 
@@ -83,7 +83,7 @@ class TipSuggestions
     }
 
     /**
-     * @return float[]|null
+     * @return int[]|null
      */
     public function getValues(): ?array
     {
@@ -91,7 +91,7 @@ class TipSuggestions
     }
 
     /**
-     * @param float[]|null $values
+     * @param int[]|null $values
      */
     public function setValues(?array $values): self
     {
@@ -101,8 +101,8 @@ class TipSuggestions
 
         if ($values !== null) {
             foreach ($values as $value) {
-                if (!is_int($value) && !is_float($value)) {
-                    throw new InvalidArgumentException('Each tip suggestion value must be numeric.');
+                if (!is_int($value)) {
+                    throw new InvalidArgumentException('Each tip suggestion value must be an integer.');
                 }
             }
         }
@@ -171,7 +171,7 @@ class TipSuggestionsBuilder
     }
 
     /**
-     * @param float[]|null $values
+     * @param int[]|null $values
      */
     public function values(?array $values): self
     {

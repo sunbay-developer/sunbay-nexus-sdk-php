@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sunmi\Sunbay\Nexus\Model\Request;
 
-use Sunmi\Sunbay\Nexus\Enum\CardNetworkType;
 use Sunmi\Sunbay\Nexus\Enum\PrintReceiptOption;
 use Sunmi\Sunbay\Nexus\Enum\SignatureEntryLocation;
 use Sunmi\Sunbay\Nexus\Model\Common\PaymentMethodInfo;
@@ -33,7 +32,7 @@ class SaleRequest
         ?string $notifyUrl = null,
         ?string $timeExpire = null,
         ?PrintReceiptOption $printReceipt = null,
-        ?CardNetworkType $cardNetworkType = null,
+        ?string $cardNetworkType = null,
         ?TipConfig $tipConfig = null,
         ?SignatureEntryLocation $signatureEntryLocation = null,
         ?SignatureConfig $signatureConfig = null,
@@ -72,7 +71,7 @@ class SaleRequest
     /** Receipt print option. NONE/MERCHANT/CUSTOMER/BOTH. Default: NONE */
     private ?PrintReceiptOption $printReceipt = null;
     /** Card network type. Only when paymentMethod.category=CARD; omit for auto-detect */
-    private ?CardNetworkType $cardNetworkType = null;
+    private ?string $cardNetworkType = null;
     /** Tip configuration */
     private ?TipConfig $tipConfig = null;
     /**
@@ -122,8 +121,8 @@ class SaleRequest
     public function getPrintReceipt(): ?PrintReceiptOption { return $this->printReceipt; }
     public function setPrintReceipt(?PrintReceiptOption $printReceipt): self { $this->printReceipt = $printReceipt; return $this; }
 
-    public function getCardNetworkType(): ?CardNetworkType { return $this->cardNetworkType; }
-    public function setCardNetworkType(?CardNetworkType $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
+    public function getCardNetworkType(): ?string { return $this->cardNetworkType; }
+    public function setCardNetworkType(?string $cardNetworkType): self { $this->cardNetworkType = $cardNetworkType; return $this; }
 
     public function getTipConfig(): ?TipConfig { return $this->tipConfig; }
     public function setTipConfig(?TipConfig $tipConfig): self { $this->tipConfig = $tipConfig; return $this; }
@@ -165,7 +164,7 @@ class SaleRequestBuilder
     public function notifyUrl(?string $notifyUrl): self { $this->saleRequest->setNotifyUrl($notifyUrl); return $this; }
     public function timeExpire(?string $timeExpire): self { $this->saleRequest->setTimeExpire($timeExpire); return $this; }
     public function printReceipt(?PrintReceiptOption $printReceipt): self { $this->saleRequest->setPrintReceipt($printReceipt); return $this; }
-    public function cardNetworkType(?CardNetworkType $cardNetworkType): self { $this->saleRequest->setCardNetworkType($cardNetworkType); return $this; }
+    public function cardNetworkType(?string $cardNetworkType): self { $this->saleRequest->setCardNetworkType($cardNetworkType); return $this; }
     public function tipConfig(?TipConfig $tipConfig): self { $this->saleRequest->setTipConfig($tipConfig); return $this; }
     public function signatureEntryLocation(?SignatureEntryLocation $signatureEntryLocation): self { $this->saleRequest->setSignatureEntryLocation($signatureEntryLocation); return $this; }
     public function signatureConfig(?SignatureConfig $signatureConfig): self { $this->saleRequest->setSignatureConfig($signatureConfig); return $this; }
