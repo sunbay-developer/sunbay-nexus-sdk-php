@@ -20,16 +20,18 @@ class SignatureConfig
     public function __construct(
         ?bool $useHostConfig = null,
         ?SignatureConfigEntryLocation $entryLocation = null,
-        ?int $threshold = null
+        ?int $threshold = null,
+        ?bool $allowSkip = null
     ) {
         if ($useHostConfig !== null) $this->setUseHostConfig($useHostConfig);
         if ($entryLocation !== null) $this->setEntryLocation($entryLocation);
         if ($threshold !== null) $this->setThreshold($threshold);
+        if ($allowSkip !== null) $this->setAllowSkip($allowSkip);
     }
 
     /**
      * Whether to use SUNBAY platform signature configuration.
-     * When true, entryLocation and threshold are ignored.
+     * When true, entryLocation, threshold and allowSkip are ignored.
      * When false, uses the configuration provided in this request.
      */
     private ?bool $useHostConfig = null;
@@ -48,6 +50,13 @@ class SignatureConfig
      */
     private ?int $threshold = null;
 
+    /**
+     * Whether the terminal signature page shows a Skip button. Only effective when useHostConfig is false.
+     * true: show the Skip button; false: hide the Skip button; null: use the terminal setting.
+     * There is no default value. Supported from Tapro v1.0.6; earlier versions ignore this field.
+     */
+    private ?bool $allowSkip = null;
+
     public function getUseHostConfig(): ?bool { return $this->useHostConfig; }
     public function setUseHostConfig(?bool $useHostConfig): self { $this->useHostConfig = $useHostConfig; return $this; }
 
@@ -56,6 +65,9 @@ class SignatureConfig
 
     public function getThreshold(): ?int { return $this->threshold; }
     public function setThreshold(?int $threshold): self { $this->threshold = $threshold; return $this; }
+
+    public function getAllowSkip(): ?bool { return $this->allowSkip; }
+    public function setAllowSkip(?bool $allowSkip): self { $this->allowSkip = $allowSkip; return $this; }
 
     public static function builder(): SignatureConfigBuilder
     {
@@ -87,6 +99,12 @@ class SignatureConfigBuilder
     public function threshold(?int $threshold): self
     {
         $this->signatureConfig->setThreshold($threshold);
+        return $this;
+    }
+
+    public function allowSkip(?bool $allowSkip): self
+    {
+        $this->signatureConfig->setAllowSkip($allowSkip);
         return $this;
     }
 
