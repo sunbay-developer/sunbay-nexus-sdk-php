@@ -150,6 +150,55 @@ All request classes support **named arguments** (recommended), fluent setters, a
 - `checkoutSale(CheckoutSaleRequest)` - Direct online checkout sale (Google Pay / Apple Pay)
 - `onlineRefund(OnlineRefundRequest)` - Online refund
 
+### Online Checkout V2 APIs
+
+V2 methods coexist with the v1 methods above.
+
+- `createCheckoutSessionV2(CreateCheckoutSessionV2Request)` - Create checkout session (POST /v2/checkout/session/create)
+- `queryCheckoutSessionV2(QueryCheckoutSessionV2Request)` - Query checkout session (POST /v2/checkout/session/query)
+- `expireCheckoutSessionV2(ExpireCheckoutSessionV2Request)` - Expire checkout session (POST /v2/checkout/session/expire)
+- `onlineRefundV2(OnlineRefundV2Request)` - Online refund (POST /v2/checkout/payment/refund)
+
+```php
+$created = $client->createCheckoutSessionV2(
+    CreateCheckoutSessionV2Request::builder()
+        ->appId('your_app_id')
+        ->merchantId('your_merchant_id')
+        ->referenceOrderId('ORDER-001')
+        ->amount(new CheckoutAmountV2(orderAmount: 1000, priceCurrency: 'USD'))
+        ->description('Order description')
+        ->sessionType(CheckoutSessionTypeV2::HOSTED_PAGE)
+        ->build()
+);
+
+$session = $client->queryCheckoutSessionV2(
+    QueryCheckoutSessionV2Request::builder()
+        ->appId('your_app_id')
+        ->merchantId('your_merchant_id')
+        ->sessionId($created->getSessionId())
+        ->build()
+);
+
+$client->expireCheckoutSessionV2(
+    ExpireCheckoutSessionV2Request::builder()
+        ->appId('your_app_id')
+        ->merchantId('your_merchant_id')
+        ->sessionId($created->getSessionId())
+        ->build()
+);
+
+$refund = $client->onlineRefundV2(
+    OnlineRefundV2Request::builder()
+        ->appId('your_app_id')
+        ->merchantId('your_merchant_id')
+        ->transactionRequestId('REFUND-001')
+        ->originalTransactionId('original_transaction_id')
+        ->amount(new CheckoutAmountV2(orderAmount: 1000, priceCurrency: 'USD'))
+        ->description('Refund description')
+        ->build()
+);
+```
+
 ## Response Objects
 
 All response objects extend `BaseResponse` and provide the following common methods:

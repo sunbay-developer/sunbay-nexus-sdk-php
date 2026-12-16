@@ -102,6 +102,14 @@ class ApiConstants
     public const PATH_CHECKOUT_SALE = self::COMMON_PREFIX . '/checkout/sale';
     public const PATH_CHECKOUT_REFUND = self::COMMON_PREFIX . '/checkout/refund';
 
+    /**
+     * Online checkout v2 API paths
+     */
+    public const PATH_CHECKOUT_CREATE_SESSION_V2 = '/v2/checkout/session/create';
+    public const PATH_CHECKOUT_QUERY_SESSION_V2 = '/v2/checkout/session/query';
+    public const PATH_CHECKOUT_EXPIRE_SESSION_V2 = '/v2/checkout/session/expire';
+    public const PATH_CHECKOUT_REFUND_V2 = '/v2/checkout/payment/refund';
+
     private function __construct()
     {
     }

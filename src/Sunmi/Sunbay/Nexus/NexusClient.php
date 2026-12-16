@@ -23,6 +23,10 @@ use Sunmi\Sunbay\Nexus\Model\Request\SaleRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\TipAdjustRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\OnlineRefundRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\VoidRequest;
+use Sunmi\Sunbay\Nexus\Model\Request\CreateCheckoutSessionV2Request;
+use Sunmi\Sunbay\Nexus\Model\Request\QueryCheckoutSessionV2Request;
+use Sunmi\Sunbay\Nexus\Model\Request\ExpireCheckoutSessionV2Request;
+use Sunmi\Sunbay\Nexus\Model\Request\OnlineRefundV2Request;
 use Sunmi\Sunbay\Nexus\Model\Request\BatchCloseListRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantQueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantTerminalsQueryRequest;
@@ -44,6 +48,10 @@ use Sunmi\Sunbay\Nexus\Model\Response\RefundResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\SaleResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\TipAdjustResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\VoidResponse;
+use Sunmi\Sunbay\Nexus\Model\Response\CreateCheckoutSessionV2Response;
+use Sunmi\Sunbay\Nexus\Model\Response\QueryCheckoutSessionV2Response;
+use Sunmi\Sunbay\Nexus\Model\Response\ExpireCheckoutSessionV2Response;
+use Sunmi\Sunbay\Nexus\Model\Response\OnlineRefundV2Response;
 use Sunmi\Sunbay\Nexus\Model\Response\BatchCloseListResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantQueryResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantTerminalsQueryResponse;
@@ -300,6 +308,50 @@ class NexusClient
     public function onlineRefund(OnlineRefundRequest $request): OnlineRefundResponse
     {
         return $this->httpClient->post(ApiConstants::PATH_CHECKOUT_REFUND, $request, OnlineRefundResponse::class);
+    }
+
+    /**
+     * Create checkout session, v2 (POST /v2/checkout/session/create).
+     *
+     * @param CreateCheckoutSessionV2Request $request request
+     * @return CreateCheckoutSessionV2Response response
+     */
+    public function createCheckoutSessionV2(CreateCheckoutSessionV2Request $request): CreateCheckoutSessionV2Response
+    {
+        return $this->httpClient->post(ApiConstants::PATH_CHECKOUT_CREATE_SESSION_V2, $request, CreateCheckoutSessionV2Response::class);
+    }
+
+    /**
+     * Query checkout session, v2 (POST /v2/checkout/session/query).
+     *
+     * @param QueryCheckoutSessionV2Request $request request
+     * @return QueryCheckoutSessionV2Response response
+     */
+    public function queryCheckoutSessionV2(QueryCheckoutSessionV2Request $request): QueryCheckoutSessionV2Response
+    {
+        return $this->httpClient->post(ApiConstants::PATH_CHECKOUT_QUERY_SESSION_V2, $request, QueryCheckoutSessionV2Response::class);
+    }
+
+    /**
+     * Expire/close a checkout session, v2 (POST /v2/checkout/session/expire).
+     *
+     * @param ExpireCheckoutSessionV2Request $request request
+     * @return ExpireCheckoutSessionV2Response response
+     */
+    public function expireCheckoutSessionV2(ExpireCheckoutSessionV2Request $request): ExpireCheckoutSessionV2Response
+    {
+        return $this->httpClient->post(ApiConstants::PATH_CHECKOUT_EXPIRE_SESSION_V2, $request, ExpireCheckoutSessionV2Response::class);
+    }
+
+    /**
+     * Online refund, v2 (POST /v2/checkout/payment/refund).
+     *
+     * @param OnlineRefundV2Request $request request
+     * @return OnlineRefundV2Response response
+     */
+    public function onlineRefundV2(OnlineRefundV2Request $request): OnlineRefundV2Response
+    {
+        return $this->httpClient->post(ApiConstants::PATH_CHECKOUT_REFUND_V2, $request, OnlineRefundV2Response::class);
     }
 
     /**
