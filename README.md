@@ -2,7 +2,7 @@
 
 Official PHP SDK for Sunbay Nexus Payment Platform
 
-**Current Version:** 1.1.2
+**Current Version:** 1.1.3
 
 ## Features
 
@@ -131,6 +131,32 @@ All request classes support **named arguments** (recommended), fluent setters, a
 ### Query APIs
 
 - `query(QueryRequest)` - Query transaction
+- `getTransactionReport(TransactionReportRequest)` - Get daily transaction report (GET /v1/transaction/reports)
+
+### Transaction report
+
+`getTransactionReport` returns a pre-signed `fileUrl` (valid for 30 minutes). Download it with a plain
+HTTP GET without extra headers, then compare the SHA-256 of the downloaded file with `sha256`. The file is a
+gzip-compressed CSV (`.csv.gz.pgp`) encrypted with your PGP public key. `PgpUtil` is a reference helper that
+calls the `gpg` executable (GnuPG 2.x) with key file paths and adds no dependency to the SDK.
+
+```php
+$report = $client->getTransactionReport(
+    TransactionReportRequest::builder()
+        ->appId('your_app_id')
+        ->reportDate('20261221')
+        ->build()
+);
+
+// Download $report->getFileUrl() to report.csv.gz.pgp, then verify and decrypt it.
+if (hash_file('sha256', 'report.csv.gz.pgp') !== $report->getSha256()) {
+    throw new RuntimeException('SHA-256 mismatch');
+}
+PgpUtil::decrypt('report.csv.gz.pgp', 'private.asc', 'report.csv.gz');
+// Then gunzip report.csv.gz, for example with gzdecode() or the gunzip command.
+```
+
+The business error code `C32` means the report is not ready yet. Try again later.
 
 ### Settlement APIs
 

@@ -31,6 +31,7 @@ use Sunmi\Sunbay\Nexus\Model\Request\BatchCloseListRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantQueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantTerminalsQueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\ListTransactionsRequest;
+use Sunmi\Sunbay\Nexus\Model\Request\TransactionReportRequest;
 use Sunmi\Sunbay\Nexus\Model\Request\MerchantTerminalsV2QueryRequest;
 use Sunmi\Sunbay\Nexus\Model\Response\AbortResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\AuthResponse;
@@ -56,6 +57,7 @@ use Sunmi\Sunbay\Nexus\Model\Response\BatchCloseListResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantQueryResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantTerminalsQueryResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\ListTransactionsResponse;
+use Sunmi\Sunbay\Nexus\Model\Response\TransactionReportResponse;
 use Sunmi\Sunbay\Nexus\Model\Response\MerchantTerminalsV2QueryResponse;
 
 /**
@@ -141,6 +143,21 @@ class NexusClient
     public function listTransactions(ListTransactionsRequest $request): ListTransactionsResponse
     {
         return $this->httpClient->get(ApiConstants::PATH_LIST_TRANSACTIONS, $request, ListTransactionsResponse::class);
+    }
+
+    /**
+     * Get transaction report (GET /v1/transaction/reports)
+     *
+     * Returns the file information and a download URL valid for 30 minutes for the daily
+     * transaction report. The file is a gzip-compressed CSV encrypted with your PGP public key.
+     * A business error with code C32 means the report is not available yet.
+     *
+     * @param TransactionReportRequest $request transaction report request
+     * @return TransactionReportResponse transaction report response
+     */
+    public function getTransactionReport(TransactionReportRequest $request): TransactionReportResponse
+    {
+        return $this->httpClient->get(ApiConstants::PATH_TRANSACTION_REPORTS, $request, TransactionReportResponse::class);
     }
 
     /**

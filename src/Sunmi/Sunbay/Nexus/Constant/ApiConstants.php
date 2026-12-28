@@ -79,6 +79,7 @@ class ApiConstants
     public const PATH_TIP_ADJUST = self::SEMI_INTEGRATION_PREFIX . '/transaction/tip-adjust';
     public const PATH_QUERY = self::COMMON_PREFIX . '/transaction/query';
     public const PATH_LIST_TRANSACTIONS = self::COMMON_PREFIX . '/transaction/list';
+    public const PATH_TRANSACTION_REPORTS = self::COMMON_PREFIX . '/transaction/reports';
 
     /**
      * Settlement API paths
